@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer — Mars Rover</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/mars.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">⬡ SPACE<span>EXPLORER</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">APOD</a></li>
+        <li><a href="mars.html" class="active">Mars Rover</a></li>
+        <li><a href="asteroids.html">Asteroids</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <div class="page-header">
+      <div class="label">// MARS SURFACE IMAGERY</div>
+      <h1>Rover <em>Photo</em> Archive</h1>
+      <p>Browse thousands of real images captured by NASA's Mars rovers — Curiosity, Opportunity, and Spirit.</p>
+    </div>
+
+    <div class="rover-status-bar">
+      <div class="rover-chip" data-rover="curiosity">
+        <span class="chip-dot active"></span>
+        <span class="chip-name">CURIOSITY</span>
+        <span class="chip-status">ACTIVE</span>
+      </div>
+      <div class="rover-chip" data-rover="opportunity">
+        <span class="chip-dot inactive"></span>
+        <span class="chip-name">OPPORTUNITY</span>
+        <span class="chip-status">MISSION END</span>
+      </div>
+      <div class="rover-chip" data-rover="spirit">
+        <span class="chip-dot inactive"></span>
+        <span class="chip-name">SPIRIT</span>
+        <span class="chip-status">MISSION END</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Rover</label>
+        <select id="rover-select">
+          <option value="curiosity">Curiosity</option>
+          <option value="opportunity">Opportunity</option>
+          <option value="spirit">Spirit</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Camera</label>
+        <select id="camera-select">
+          <option value="">All Cameras</option>
+          <option value="FHAZ">FHAZ — Front Hazard</option>
+          <option value="RHAZ">RHAZ — Rear Hazard</option>
+          <option value="MAST">MAST — Mastcam</option>
+          <option value="CHEMCAM">CHEMCAM — ChemCam</option>
+          <option value="MAHLI">MAHLI — Hand Lens</option>
+          <option value="MARDI">MARDI — Mars Descent</option>
+          <option value="NAVCAM">NAVCAM — Navigation</option>
+          <option value="PANCAM">PANCAM — Panoramic</option>
+          <option value="MINITES">MINITES — Mini-TES</option>
+        </select>
+      </div>
+      <div class="control-group">
+        <label>Sol (Martian Day)</label>
+        <input type="number" id="sol-input" value="1000" min="1" max="4500" placeholder="e.g. 1000" />
+      </div>
+      <button class="btn" id="mars-fetch-btn">▶️ FETCH PHOTOS</button>
+    </div>
+
+    <div id="photo-count" class="photo-count" style="display:none;"></div>
+
+    <div id="mars-gallery" class="mars-gallery">
+      <div class="empty-state">
+        <div class="empty-icon">🔴</div>
+        <p>SELECT PARAMETERS AND FETCH PHOTOS</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-panel">
+      <button class="lightbox-close" id="lightbox-close">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-info">
+        <div class="lb-stat">
+          <span class="stat-label">CAMERA</span>
+          <span class="stat-val" id="lb-camera">—</span>
+        </div>
+        <div class="lb-stat">
+          <span class="stat-label">EARTH DATE</span>
+          <span class="stat-val" id="lb-date">—</span>
+        </div>
+        <div class="lb-stat">
+          <span class="stat-label">SOL</span>
+          <span class="stat-val" id="lb-sol">—</span>
+        </div>
+        <div class="lb-stat">
+          <span class="stat-label">ROVER</span>
+          <span class="stat-val" id="lb-rover">—</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>DATA PROVIDED BY <a href="https://api.nasa.gov" target="_blank">NASA OPEN APIs</a> — SPACE EXPLORER PROJECT</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/mars.js"></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer — Asteroids</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/asteroids.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">⬡ SPACE<span>EXPLORER</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html">APOD</a></li>
+        <li><a href="mars.html">Mars Rover</a></li>
+        <li><a href="asteroids.html" class="active">Asteroids</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+
+    <div class="page-header">
+      <div class="label">// NEAR-EARTH OBJECT WATCH</div>
+      <h1>Asteroid <em>Tracker</em></h1>
+      <p>Real-time data on near-Earth objects passing within close proximity — sourced directly from NASA's Center for Near Earth Object Studies.</p>
+    </div>
+
+    <div class="summary-stats" id="summary-stats" style="display:none;">
+      <div class="summary-card">
+        <span class="summary-num" id="stat-total">—</span>
+        <span class="summary-label">OBJECTS TRACKED</span>
+      </div>
+      <div class="summary-card danger">
+        <span class="summary-num" id="stat-hazardous">—</span>
+        <span class="summary-label">POTENTIALLY HAZARDOUS</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-num" id="stat-closest">—</span>
+        <span class="summary-label">CLOSEST APPROACH (km)</span>
+      </div>
+      <div class="summary-card">
+        <span class="summary-num" id="stat-fastest">—</span>
+        <span class="summary-label">FASTEST (km/s)</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label>Start Date</label>
+        <input type="date" id="start-date" />
+      </div>
+      <div class="control-group">
+        <label>End Date <span style="color:var(--text-muted);font-size:0.65rem;">(max 7 days range)</span></label>
+        <input type="date" id="end-date" />
+      </div>
+      <button class="btn" id="asteroid-fetch-btn">▶️ SCAN</button>
+      <button class="btn btn-amber" id="hazardous-filter-btn">⚠ HAZARDOUS ONLY</button>
+    </div>
+
+    <div id="asteroid-container">
+      <div class="empty-state">
+        <div class="empty-icon">☄️</div>
+        <p>AWAITING SCAN PARAMETERS</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="asteroid-modal" id="asteroid-modal">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div>
+          <div class="label" style="margin-bottom:0.25rem;">OBJECT DESIGNATION</div>
+          <h2 id="modal-name" class="modal-title">—</h2>
+        </div>
+        <button class="lightbox-close" id="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="modal-stats">
+          <div class="modal-stat-row">
+            <span class="stat-label">NASA JPL ID</span>
+            <span class="stat-val" id="modal-id">—</span>
+          </div>
+          <div class="modal-stat-row">
+            <span class="stat-label">ESTIMATED DIAMETER</span>
+            <span class="stat-val" id="modal-diameter">—</span>
+          </div>
+          <div class="modal-stat-row">
+            <span class="stat-label">ABSOLUTE MAGNITUDE</span>
+            <span class="stat-val" id="modal-magnitude">—</span>
+          </div>
+          <div class="modal-stat-row">
+            <span class="stat-label">HAZARDOUS</span>
+            <span class="stat-val" id="modal-hazardous">—</span>
+          </div>
+          <div class="modal-stat-row">
+            <span class="stat-label">CLOSE APPROACH DATE</span>
+            <span class="stat-val" id="modal-date">—</span>
+          </div>
+          <div class="modal-stat-row">
+            <span class="stat-label">RELATIVE VELOCITY</span>
+            <span class="stat-val" id="modal-velocity">—</span>
+          </div>
+          <div class="modal-stat-row">
+            <span class="stat-label">MISS DISTANCE</span>
+            <span class="stat-val" id="modal-distance">—</span>
+          </div>
+          <div class="modal-stat-row">
+            <span class="stat-label">ORBITING BODY</span>
+            <span class="stat-val" id="modal-orbit">—</span>
+          </div>
+        </div>
+        <div class="modal-visual">
+          <div class="asteroid-viz" id="asteroid-viz"></div>
+          <p class="viz-label">SIZE ESTIMATE</p>
+        </div>
+      </div>
+      <a id="modal-nasa-link" href="#" target="_blank" class="btn" style="margin: 1.5rem; display:block; text-align:center;">
+        ↗️ VIEW ON NASA JPL
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <p>DATA PROVIDED BY <a href="https://api.nasa.gov" target="_blank">NASA OPEN APIs</a> — SPACE EXPLORER PROJECT</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/asteroids.js"></script>
+</body>
+</html>

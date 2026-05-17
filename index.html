@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Space Explorer — APOD</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/apod.css" />
+</head>
+<body>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">⬡ SPACE<span>EXPLORER</span></a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">APOD</a></li>
+        <li><a href="mars.html">Mars Rover</a></li>
+        <li><a href="asteroids.html">Asteroids</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="apod-hero" id="apod-hero">
+    <div class="hero-bg" id="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content" id="hero-content">
+      <div class="loading-state">
+        <div class="loader-ring"></div>
+        <p>FETCHING TRANSMISSION...</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="page-wrapper">
+
+    <div class="apod-controls-row">
+      <div class="controls" style="flex:1; margin-bottom:0;">
+        <div class="control-group">
+          <label>Select Date</label>
+          <input type="date" id="apod-date" />
+        </div>
+        <button class="btn" id="apod-fetch-btn">▶️ LOAD IMAGE</button>
+        <button class="btn btn-amber" id="apod-random-btn">⟳ RANDOM</button>
+      </div>
+      <div class="apod-date-display">
+        <span class="label">TRANSMISSION DATE</span>
+        <span class="date-val" id="date-val">—</span>
+      </div>
+    </div>
+
+    <div id="apod-info" class="apod-info" style="display:none;">
+      <div class="info-main">
+        <h2 id="apod-title" class="apod-title"></h2>
+        <p id="apod-explanation" class="apod-explanation"></p>
+        <div class="apod-meta">
+          <span id="apod-copyright"></span>
+        </div>
+      </div>
+      <div class="info-side">
+        <div class="stat-block">
+          <span class="stat-label">MEDIA TYPE</span>
+          <span class="stat-val" id="apod-media-type">—</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">SERVICE</span>
+          <span class="stat-val">NASA APOD</span>
+        </div>
+        <div class="stat-block">
+          <span class="stat-label">STATUS</span>
+          <span class="stat-val status-ok">◉ RECEIVED</span>
+        </div>
+        <a id="apod-hdlink" href="#" target="_blank" class="btn btn-amber" style="display:none; text-align:center;">
+          ↗ HD VERSION
+        </a>
+      </div>
+    </div>
+
+    <div id="apod-error" style="display:none;"></div>
+
+  </div>
+
+  <footer>
+    <p>DATA PROVIDED BY <a href="https://api.nasa.gov" target="_blank">NASA OPEN APIs</a> — SPACE EXPLORER PROJECT</p>
+  </footer>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/apod.js"></script>
+</body>
+</html>
