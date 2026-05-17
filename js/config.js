@@ -1,3 +1,2 @@
-// For submission/delivery, use NASA's public DEMO_KEY instead of a private key.
-const NASA_API_KEY = 'DEMO_KEY';
+const NASA_API_KEY = 'HAVpOcKCvAogHsYhLEVZwDcCvSF2CNxMn3D3qrc6';
 const NASA_BASE_URL = 'https://api.nasa.gov';
